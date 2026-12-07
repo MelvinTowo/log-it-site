@@ -19,7 +19,7 @@ nav { margin-top:40px; padding-top:20px; border-top:1px solid var(--rule); displ
 #intro { display: none; }
 html.intro body { overflow: hidden; }
 html.intro #intro {
-  display: block; position: fixed; inset: 0; z-index: 1000; background: #FA1D1D; cursor: pointer;
+  display: block; position: fixed; inset: 0; z-index: 1000; background: #000; cursor: pointer;
   transition: opacity .25s ease-out;
   animation: intro-failsafe 0s 3s forwards; /* never block the page if the script doesn't run */
 }
@@ -37,3 +37,6 @@ html.intro #intro {
   font-family: "Bebas Neue", Impact, sans-serif; font-size: calc(var(--s) * .14); color: #fff; white-space: nowrap;
   text-shadow: 0 0 calc(var(--s) * .016) rgba(255,255,255,.9), 0 0 calc(var(--s) * .04) rgba(255,255,255,.5);
 }
+/* In dark mode the intro sits on the page's own background, so it fades into the page seamlessly.
+   In light mode it stays black: white rings wouldn't show on white. */
+@media (prefers-color-scheme: dark) { html.intro #intro { background: var(--bg); } }

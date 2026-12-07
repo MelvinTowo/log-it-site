@@ -13,3 +13,27 @@ p { margin:0 0 14px; }
 a { color:var(--accent); }
 nav { margin-top:40px; padding-top:20px; border-top:1px solid var(--rule); display:flex; gap:20px; flex-wrap:wrap; font-size:15px; }
 .lede { font-size:20px; margin:8px 0 28px; }
+
+/* Launch intro (see intro.js). Hidden unless the inline head script adds html.intro. */
+@font-face { font-family: "Bebas Neue"; src: url("/fonts/BebasNeue-Regular.ttf") format("truetype"); font-display: block; }
+#intro { display: none; }
+html.intro body { overflow: hidden; }
+html.intro #intro {
+  display: block; position: fixed; inset: 0; z-index: 1000; background: #FA1D1D; cursor: pointer;
+  transition: opacity .25s ease-out;
+  animation: intro-failsafe 0s 3s forwards; /* never block the page if the script doesn't run */
+}
+#intro.intro-out { opacity: 0; pointer-events: none; }
+@keyframes intro-failsafe { to { visibility: hidden; } }
+.intro-mark {
+  --s: calc(min(100vw, 100vh, 500px) * 1.4);
+  position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); transform: translate(-50%, -50%);
+}
+.intro-mark > * { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; will-change: opacity, transform, filter; }
+.intro-outer, .intro-inner { box-sizing: border-box; border: calc(var(--s) * .02) solid #fff; border-radius: 50%; }
+.intro-outer { width: calc(var(--s) * .56); height: calc(var(--s) * .56); }
+.intro-inner { width: calc(var(--s) * .445); height: calc(var(--s) * .445); }
+.intro-wordmark {
+  font-family: "Bebas Neue", Impact, sans-serif; font-size: calc(var(--s) * .14); color: #fff; white-space: nowrap;
+  text-shadow: 0 0 calc(var(--s) * .016) rgba(255,255,255,.9), 0 0 calc(var(--s) * .04) rgba(255,255,255,.5);
+}

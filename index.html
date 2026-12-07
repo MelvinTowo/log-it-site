@@ -8,8 +8,12 @@
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{if(!sessionStorage.getItem('logit-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<script src="/intro.js" defer></script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="intro-mark"><div class="intro-outer"></div><div class="intro-inner"></div><div class="intro-wordmark">LOG IT</div></div></div>
 <main>
 <header><img src="/icon.png" alt=""><a href="/">Log it</a></header>
 <h1>Track, Count, Maintain.</h1>
